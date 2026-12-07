@@ -378,3 +378,11 @@ body.lifting .recruit { opacity: 0; transition: opacity .35s; }
 @media (max-width: 760px) { .recruit { grid-template-columns: 1fr; } .recruit .btn.solid { justify-self: start; } }
 .recruit { grid-template-columns: 1fr; }
 .recruit a { color: var(--hall); }
+/* JCR quartile + impact factor badges (Publications) */
+.qb { display: inline-block; font-size: .7rem; font-weight: 700; line-height: 1.5; border-radius: 4px; padding: 0 6px; margin-left: 6px; vertical-align: 1px; cursor: help; }
+.qb.q1 { background: var(--pool); color: #fff; }
+.qb.q2 { background: #2f6fed; color: #fff; }
+.qb.q3 { background: #c9d9f6; color: #13315c; }
+.qb.q4 { background: #e5ebf0; color: #5b6875; }
+.jif { font-size: .8rem; color: var(--muted); margin-left: 4px; cursor: help; }
+.jif small { font-size: .72rem; }
