@@ -35,23 +35,20 @@
 <main>
 <style>
 .rcell a.art { position: relative; }
+.rcell .art video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .3s; }
+.rcell .art video.on { opacity: 1; }
 .nfx { position: absolute; inset: 0; width: 100%; height: 100%; mix-blend-mode: screen; pointer-events: none; }
 .np { fill: none; stroke: #fff; stroke-width: 9; stroke-linecap: round; stroke-dasharray: 3 97; stroke-dashoffset: 3; opacity: 0; filter: url(#nblur); }
-.np.s { stroke: #ffb45e; stroke-width: 4; stroke-dasharray: 8 92; }
 .ng { opacity: 0; }
 .fx-on .np { animation: np-in 5s linear infinite; }
 .fx-on .np.o { animation-name: np-out; }
-.fx-on .np.s { animation-name: np-scat; }
 .fx-on .ng { animation: ng-hit 5s ease-out infinite; }
-.fx-on .ng.late { animation-name: ng-late; }
 @keyframes np-in { 0% { stroke-dashoffset: 3; opacity: 1; } 30% { stroke-dashoffset: -97; opacity: 1; } 31%, 100% { stroke-dashoffset: -97; opacity: 0; } }
 @keyframes np-out { 0%, 31% { stroke-dashoffset: 3; opacity: 0; } 32% { stroke-dashoffset: 3; opacity: 1; } 60% { stroke-dashoffset: -97; opacity: 1; } 61%, 100% { stroke-dashoffset: -97; opacity: 0; } }
-@keyframes np-scat { 0%, 34% { stroke-dashoffset: 8; opacity: 0; } 35% { stroke-dashoffset: 8; opacity: 1; } 54% { stroke-dashoffset: -92; opacity: 1; } 55%, 100% { stroke-dashoffset: -92; opacity: 0; } }
 @keyframes ng-hit { 0%, 30% { opacity: 0; } 36% { opacity: .75; } 75%, 100% { opacity: 0; } }
-@keyframes ng-late { 0%, 52% { opacity: 0; } 58% { opacity: .6; } 95%, 100% { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .nfx { display: none; } }
 </style>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="nblur" filterUnits="userSpaceOnUse" x="0" y="0" width="1000" height="625"><feGaussianBlur stdDeviation="5" result="x"/><feMerge><feMergeNode in="x"/><feMergeNode in="x"/><feMergeNode in="SourceGraphic"/></feMerge></filter><radialGradient id="ngw"><stop offset="0" stop-color="#fff"/><stop offset=".25" stop-color="#9fd4ff" stop-opacity=".7"/><stop offset="1" stop-color="#2f6fed" stop-opacity="0"/></radialGradient><radialGradient id="ngr"><stop offset="0" stop-color="#ffb46a"/><stop offset=".4" stop-color="#ff5a5a" stop-opacity=".55"/><stop offset="1" stop-color="#6a3cff" stop-opacity="0"/></radialGradient></defs></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="nblur" filterUnits="userSpaceOnUse" x="0" y="0" width="1000" height="625"><feGaussianBlur stdDeviation="5" result="x"/><feMerge><feMergeNode in="x"/><feMergeNode in="x"/><feMergeNode in="SourceGraphic"/></feMerge></filter><radialGradient id="ngw"><stop offset="0" stop-color="#fff"/><stop offset=".25" stop-color="#9fd4ff" stop-opacity=".7"/><stop offset="1" stop-color="#2f6fed" stop-opacity="0"/></radialGradient></defs></svg>
 <div class="wrap">
   <header class="page-head">
     <h1>Research</h1>
@@ -60,7 +57,7 @@
   </header>
   <div class="rgrid">
     <section class="rcell" id="residual-stress">
-      <a class="art" href="assets/img/research/weld.jpg" target="_blank" rel="noopener"><img src="assets/img/research/weld_card.jpg" width="1000" height="625" alt="Cutaway of a multi-pass weld: colour shows the measured residual stress, and the atom layer in front stretches where the stress is tensile"><svg class="nfx" viewBox="0 0 1000 625" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path class="np" pathLength="100" d="M303 0L491 325"/><path class="np o" pathLength="100" d="M491 325L421 625"/><ellipse class="ng" cx="491" cy="325" rx="85" ry="85" fill="url(#ngw)"/></svg></a>
+      <a class="art" href="assets/img/research/weld.jpg" target="_blank" rel="noopener"><img src="assets/img/research/weld_card.jpg" width="1000" height="625" alt="Cutaway of a multi-pass weld: color shows the measured residual stress, and the atom layer in front stretches where the stress is tensile"><video data-src="assets/img/research/weld.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></a>
       <div>
         <h3>Residual stress</h3>
         <p>The lattice spacing acts as an internal strain gauge, giving non-destructive stress maps of welds, additively manufactured (AM) parts and fusion plasma-facing components.</p>
@@ -78,7 +75,7 @@
       </div>
     </section>
     <section class="rcell" id="microstructure">
-      <a class="art" href="assets/img/research/nano.jpg" target="_blank" rel="noopener"><img src="assets/img/research/nano_card.jpg" width="1000" height="625" loading="lazy" alt="Copper precipitates inside an iron lattice scatter a neutron beam into a small-angle pattern on the detector"><svg class="nfx" viewBox="0 0 1000 625" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path class="np" pathLength="100" d="M0 466L300 387"/><ellipse class="ng" cx="340" cy="347" rx="95" ry="95" fill="url(#ngr)"/><path class="np s" pathLength="100" d="M598 195L735 130"/><path class="np s" pathLength="100" d="M598 238L775 185"/><path class="np s" pathLength="100" d="M598 265L700 215"/><path class="np s" pathLength="100" d="M598 300L705 270"/><path class="np s" pathLength="100" d="M598 320L790 275"/><path class="np s" pathLength="100" d="M598 345L760 310"/><path class="np s" pathLength="100" d="M598 372L745 335"/><path class="np s" pathLength="100" d="M598 398L700 360"/><ellipse class="ng late" cx="725" cy="260" rx="190" ry="215" fill="url(#ngr)"/></svg></a>
+      <a class="art" href="assets/img/research/nano.jpg" target="_blank" rel="noopener"><img src="assets/img/research/nano_card.jpg" width="1000" height="625" loading="lazy" alt="Copper precipitates inside an iron lattice scatter a neutron beam into a small-angle pattern on the detector"><video data-src="assets/img/research/nano.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></a>
       <div>
         <h3>Phases and nanostructure</h3>
         <p>Bulk phase fractions, texture and nanoscale precipitates, and how processing and heat treatment change them.</p>
@@ -101,16 +98,33 @@
       </div>
     </section>
   </div>
-  <p class="small muted" style="margin-top:12px">Pictures are illustrations. Except for the battery, their colours or shapes follow measured data; sizes are exaggerated. Click one to enlarge. Yellow tags mark the instruments used. Paper links open the DOI (hover for the title). Full list in <a href="publications.html">Publications</a>.</p>
+  <p class="small muted" style="margin-top:12px">Pictures and videos are illustrations. Except for the battery, their colors or shapes follow measured data; sizes are exaggerated, and the precipitate growth in the SANS video is modeled. Click one to enlarge. Yellow tags mark the instruments used. Paper links open the DOI (hover for the title). Full list in <a href="publications.html">Publications</a>.</p>
 </div>
 <script>
-// Moving beams on the three large pictures: run only while a picture is on screen.
+// Videos on the large pictures: loaded and played only while on screen. The still picture stays when a visitor
+// asks for less motion or saves data, or when the browser does not allow autoplay.
 (function () {
+  var net = navigator.connection;
   if (!('IntersectionObserver' in window)) return;
-  var io = new IntersectionObserver(function (es) {
+  // tensile picture: light pulses drawn on the still
+  var fx = new IntersectionObserver(function (es) {
     es.forEach(function (e) { e.target.classList.toggle('fx-on', e.isIntersecting); });
   }, { threshold: .3 });
-  document.querySelectorAll('.nfx').forEach(function (s) { io.observe(s.parentNode); });
+  document.querySelectorAll('.nfx').forEach(function (s) { fx.observe(s.parentNode); });
+  if ((net && net.saveData) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      var v = e.target;
+      if (!e.isIntersecting) { v.pause(); return; }
+      if (!v.src) v.src = v.getAttribute('data-src');
+      var p = v.play();
+      if (p) p.catch(function () {});
+    });
+  }, { threshold: .3 });
+  document.querySelectorAll('.art video').forEach(function (v) {
+    v.addEventListener('playing', function () { v.classList.add('on'); });
+    io.observe(v);
+  });
 })();
 </script>
 
