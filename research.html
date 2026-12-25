@@ -37,18 +37,7 @@
 .rcell a.art { position: relative; }
 .rcell .art video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .3s; }
 .rcell .art video.on { opacity: 1; }
-.nfx { position: absolute; inset: 0; width: 100%; height: 100%; mix-blend-mode: screen; pointer-events: none; }
-.np { fill: none; stroke: #fff; stroke-width: 9; stroke-linecap: round; stroke-dasharray: 3 97; stroke-dashoffset: 3; opacity: 0; filter: url(#nblur); }
-.ng { opacity: 0; }
-.fx-on .np { animation: np-in 5s linear infinite; }
-.fx-on .np.o { animation-name: np-out; }
-.fx-on .ng { animation: ng-hit 5s ease-out infinite; }
-@keyframes np-in { 0% { stroke-dashoffset: 3; opacity: 1; } 30% { stroke-dashoffset: -97; opacity: 1; } 31%, 100% { stroke-dashoffset: -97; opacity: 0; } }
-@keyframes np-out { 0%, 31% { stroke-dashoffset: 3; opacity: 0; } 32% { stroke-dashoffset: 3; opacity: 1; } 60% { stroke-dashoffset: -97; opacity: 1; } 61%, 100% { stroke-dashoffset: -97; opacity: 0; } }
-@keyframes ng-hit { 0%, 30% { opacity: 0; } 36% { opacity: .75; } 75%, 100% { opacity: 0; } }
-@media (prefers-reduced-motion: reduce) { .nfx { display: none; } }
 </style>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="nblur" filterUnits="userSpaceOnUse" x="0" y="0" width="1000" height="625"><feGaussianBlur stdDeviation="5" result="x"/><feMerge><feMergeNode in="x"/><feMergeNode in="x"/><feMergeNode in="SourceGraphic"/></feMerge></filter><radialGradient id="ngw"><stop offset="0" stop-color="#fff"/><stop offset=".25" stop-color="#9fd4ff" stop-opacity=".7"/><stop offset="1" stop-color="#2f6fed" stop-opacity="0"/></radialGradient></defs></svg>
 <div class="wrap">
   <header class="page-head">
     <h1>Research</h1>
@@ -66,7 +55,7 @@
       </div>
     </section>
     <section class="rcell" id="in-situ">
-      <a class="art" href="assets/img/research/load.jpg" target="_blank" rel="noopener"><img src="assets/img/research/load_card.jpg" width="1000" height="625" alt="Round tensile bar held in grips and stretched into a neck: inside, the harder layers rise and glow as they take over the load"><svg class="nfx" viewBox="0 0 1000 625" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path class="np" pathLength="100" d="M340 0L504 261"/><path class="np o" pathLength="100" d="M504 261L0 382"/><path class="np o" pathLength="100" d="M504 261L1000 146"/><ellipse class="ng" cx="504" cy="261" rx="85" ry="85" fill="url(#ngw)"/></svg></a>
+      <a class="art" href="assets/img/research/load.jpg" target="_blank" rel="noopener"><img src="assets/img/research/load_card.jpg" width="1000" height="625" alt="Cutaway of a round tensile bar under load: the crystal lattice inside stretches along the load axis, most in the neck; the neutron beam enters at 45° to that axis and is diffracted at ±90°"><video data-src="assets/img/research/load.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></a>
       <div>
         <h3>Deformation under load</h3>
         <p>In-situ diffraction under load shows how stress is partitioned among phases and grain families, from 15 K to high temperature.</p>
@@ -101,17 +90,11 @@
   <p class="small muted" style="margin-top:12px">Pictures and videos are illustrations. Except for the battery, their colors or shapes follow measured data; sizes are exaggerated, and the precipitate growth in the SANS video is modeled. Click one to enlarge. Yellow tags mark the instruments used. Paper links open the DOI (hover for the title). Full list in <a href="publications.html">Publications</a>.</p>
 </div>
 <script>
-// Videos on the large pictures: loaded and played only while on screen. The still picture stays when a visitor
+// Videos on the three large pictures: loaded and played only while on screen. The still picture stays when a visitor
 // asks for less motion or saves data, or when the browser does not allow autoplay.
 (function () {
   var net = navigator.connection;
-  if (!('IntersectionObserver' in window)) return;
-  // tensile picture: light pulses drawn on the still
-  var fx = new IntersectionObserver(function (es) {
-    es.forEach(function (e) { e.target.classList.toggle('fx-on', e.isIntersecting); });
-  }, { threshold: .3 });
-  document.querySelectorAll('.nfx').forEach(function (s) { fx.observe(s.parentNode); });
-  if ((net && net.saveData) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (!('IntersectionObserver' in window) || (net && net.saveData) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   var io = new IntersectionObserver(function (es) {
     es.forEach(function (e) {
       var v = e.target;
