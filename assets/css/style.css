@@ -272,7 +272,15 @@ footer address { font-style: normal; }
 
 /* home: lab banner */
 .hero .place { color: #9fb7cc; font-size: .92rem; margin-bottom: 10px; }
-.hero h1 { font-size: calc(3.4rem * var(--hs)); }
+/* front page title: two lines; the neutron glows like the Cherenkov light in the photo beside it, and the light passes once */
+.hero h1 { font-size: min(5vw, 3.5rem); line-height: 1.04; margin-top: 14px; }
+.glow { color: #86cdff; }
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  .glow { background: linear-gradient(100deg, #f2faff 0%, #a5dcff 22%, #4ea8ff 48%, #2f7dff 62%, #7cc8ff 82%, #d9f1ff 100%) 18% 0 / 230% 100%; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; filter: drop-shadow(0 0 20px rgba(70,160,255,.55)); padding: 0 .06em .08em 0; margin-right: -.06em; animation: sweep 3s cubic-bezier(.2,.7,.2,1) .25s 1 both; }
+}
+@keyframes sweep { from { background-position: 100% 0; } }
+@media (prefers-reduced-motion: reduce) { .glow { animation: none; } }
+@media print, (forced-colors: active) { .glow { color: inherit; -webkit-text-fill-color: currentColor; filter: none; } }
 .btn.solid { background: var(--hall); border-color: var(--hall); color: var(--pool); font-weight: 600; }
 .btn.solid:hover { background: #f6c656; }
 
@@ -303,12 +311,11 @@ footer address { font-style: normal; }
 /* contact page */
 .mapframe { width: 100%; height: 380px; border: 0; border-radius: 14px; background: var(--mist); }
 
-@media (max-width: 1000px) { .explore { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 1000px) { .explore { grid-template-columns: repeat(2, 1fr); } .hero h1 { font-size: min(10.4vw, 3.5rem); } }
 @media (max-width: 600px) {
   .explore { grid-template-columns: 1fr 1fr; gap: 10px; }
   .xtxt { padding: 10px 12px 12px; }
   .xtxt b { font-size: 1.25rem; }
-  .hero h1 { font-size: calc(2.4rem * var(--hs)); }
   .pi-head { grid-template-columns: 1fr; gap: 16px; }
   .pi-head img { width: 130px; height: 167px; }
   .facts { grid-template-columns: 1fr; }
@@ -418,6 +425,8 @@ body.lifting .recruit { opacity: 0; transition: opacity .35s; }
 html:lang(ko) { --sans: "Pretendard Variable", Pretendard, "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; --serif: var(--sans); --hw: 600; --hs: .88; }
 html:lang(ko) body { word-break: keep-all; overflow-wrap: break-word; }
 html:lang(ko) :is(h1, h2, .brand, .rcell h3) { line-height: 1.28; letter-spacing: -.02em; }
+html:lang(ko) .hero h1 { font-size: min(5.3vw, 3.75rem); font-weight: 700; line-height: 1.18; letter-spacing: -.04em; }
+@media (max-width: 1000px) { html:lang(ko) .hero h1 { font-size: min(11vw, 3.75rem); } }
 html:lang(ko) :is(h1 .ko, .ko-inline) { letter-spacing: 0; }
 html:lang(ko) :is(p, .eg span) { text-wrap: pretty; }
 .nb, html:lang(ko) .ko-inline { white-space: nowrap; }
