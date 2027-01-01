@@ -1,3 +1,4 @@
+// Source: homepage-src/static/js/main.js. build_site.py copies it into the public site.
 (function () {
   // Mobile menu
   var btn = document.querySelector('.menu-btn');
@@ -37,7 +38,7 @@
     secs.forEach(function (sec) {
       sec.style.display = (role === 'all' || sec.getAttribute('data-sec') === role) ? '' : 'none';
     });
-    count.textContent = shown + ' shown';
+    count.textContent = document.documentElement.lang === 'ko' ? shown + '편 표시' : shown + ' shown';
   }
   buttons.forEach(function (b) {
     b.addEventListener('click', function () {
@@ -89,5 +90,25 @@
     home.classList.remove('compact');
     home.style.transform = '';
     home.querySelectorAll('.on').forEach(function (x) { x.classList.remove('on'); });
+  });
+})();
+
+// Research: videos on the three large pictures: loaded and played only while on screen. The still picture stays when a visitor
+// asks for less motion or saves data, or when the browser does not allow autoplay.
+(function () {
+  var net = navigator.connection;
+  if (!('IntersectionObserver' in window) || (net && net.saveData) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      var v = e.target;
+      if (!e.isIntersecting) { v.pause(); return; }
+      if (!v.src) v.src = v.getAttribute('data-src');
+      var p = v.play();
+      if (p) p.catch(function () {});
+    });
+  }, { threshold: .3 });
+  document.querySelectorAll('.art video').forEach(function (v) {
+    v.addEventListener('playing', function () { v.classList.add('on'); });
+    io.observe(v);
   });
 })();
